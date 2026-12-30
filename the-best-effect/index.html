@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The best Effect — محرر الموشن جرافيك التعليمي</title>
+<meta name="description" content="The best Effect: محرر موشن جرافيك احترافي داخل المتصفح — طبقات، خط زمني، تأثيرات جاهزة، أشكال، ودروس تعليمية خطوة بخطوة.">
+<meta name="theme-color" content="#0b0e14">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236c5ce7'/><polygon points='38,30 38,70 72,50' fill='white'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══════════ الشريط العلوي ═══════════ -->
+<header id="topbar">
+  <div class="brand">
+    <span class="logo"><svg viewBox="0 0 24 24" width="22" height="22"><polygon points="6,4 6,20 20,12" fill="#fff"/></svg></span>
+    <div class="brand-text">
+      <b>The best Effect</b>
+      <small>محرر الموشن جرافيك التعليمي</small>
+    </div>
+  </div>
+
+  <input id="projectName" class="num" value="مشروع دون عنوان" title="اسم المشروع" dir="ltr">
+
+  <select id="templateSelect" title="اختر قالباً جاهزاً">
+    <option value="">⤓ قالب جاهز…</option>
+  </select>
+
+  <div class="tb-sep"></div>
+  <button id="btnUndo" class="tb-btn" title="تراجع (Ctrl+Z)">↶</button>
+  <button id="btnRedo" class="tb-btn" title="إعادة (Ctrl+Y)">↷</button>
+  <div class="tb-sep"></div>
+  <button id="btnSnap" class="tb-btn toggle on" title="المحاذاة للإطار">🧲</button>
+  <button id="btnGrid" class="tb-btn toggle" title="إظهار الشبكة">▦</button>
+  <button id="btnSafe" class="tb-btn toggle on" title="هوامش الأمان">⛶</button>
+  <div class="tb-sep"></div>
+  <button id="btnZoomOut" class="tb-btn" title="تصغير المسرح">−</button>
+  <button id="btnZoomFit" class="tb-btn" title="ملاءمة المسرح">⤢</button>
+  <button id="btnZoomIn" class="tb-btn" title="تكبير المسرح">+</button>
+
+  <div class="tb-spacer"></div>
+  <span id="saveState" class="save-state" title="حالة الحفظ التلقائي">●</span>
+  <button id="btnLessons" class="tb-btn wide">📚 الدروس</button>
+  <button id="btnNew" class="tb-btn wide">＋ مشروع جديد</button>
+  <button id="btnImport" class="tb-btn wide">استيراد</button>
+  <div class="tb-wrap">
+    <button id="btnExport" class="tb-btn wide primary">تصدير ▾</button>
+    <div id="exportMenu" class="menu hidden">
+      <button id="expWebM">🎬 فيديو WebM</button>
+      <button id="expPNG">🖼 صورة PNG</button>
+      <button id="expJSON">💾 ملف مشروع JSON</button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════ المنطقة الرئيسية ═══════════ -->
+<main id="main">
+
+  <!-- اللوحة الجانبية -->
+  <aside id="sidebar">
+    <nav id="sideTabs">
+      <button class="side-tab active" data-tab="layers">الطبقات</button>
+      <button class="side-tab" data-tab="props">الخصائص</button>
+      <button class="side-tab" data-tab="shapes">الأشكال</button>
+      <button class="side-tab" data-tab="effects">التأثيرات</button>
+      <button class="side-tab" data-tab="project">المشروع</button>
+    </nav>
+    <div id="sideBody">
+      <div id="tab-layers" class="side-panel active">
+        <div class="add-row">
+          <button id="addText" class="add-btn">🅣 نص</button>
+          <button id="addShape" class="add-btn">◆ شكل</button>
+          <button id="addSolid" class="add-btn">▮ لون</button>
+          <button id="addImage" class="add-btn">🖼 صورة</button>
+        </div>
+        <div id="layerList"></div>
+        <p class="hint">اسحب الطبقة مباشرة على المسرح لتحريكها · ◆ .Add مفتاح عند المؤشر · ▲▼ ترتيب</p>
+      </div>
+      <div id="tab-props" class="side-panel">
+        <div id="propsBody" class="props-body"></div>
+      </div>
+      <div id="tab-shapes" class="side-panel">
+        <div id="shapeGrid"></div>
+        <p class="hint">اضغط على أي شكل لإضافته إلى المشهد في المنتصف.</p>
+      </div>
+      <div id="tab-effects" class="side-panel">
+        <div id="effectsList"></div>
+        <p class="hint">اختر طبقة من قائمة الطبقات، ثم اضغط على تأثير — سيُطبق عند مؤشر التشغيل الحالي.</p>
+      </div>
+      <div id="tab-project" class="side-panel">
+        <div id="projBody"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المسرح + التشغيل -->
+  <section id="center">
+    <div id="stageWrap">
+      <canvas id="stage" width="1280" height="720"></canvas>
+      <div id="stageHint" class="hidden">
+        <div class="hint-card">
+          <h2>🎬 ابدأ أول فيديو موشن جرافيك</h2>
+          <p>أضف نصاً أو شكلاً من اللوحة الجانبية، ثم طبّق تأثيراً جاهزاً، وتحرك بالخط الزمني.</p>
+          <button id="btnHintLessons">📚 افتح الدروس</button>
+        </div>
+      </div>
+    </div>
+    <div id="transport">
+      <button id="btnStop" class="tr-btn" title="إيقاف والعودة للبداية">⏹</button>
+      <button id="btnPlay" class="tr-btn play" title="تشغيل (مسافة)">▶</button>
+      <button id="btnPause" class="tr-btn" title="إيقاف مؤقت">⏸</button>
+      <button id="btnLoop" class="tr-btn toggle on" title="تكرار التشغيل">🔁</button>
+      <span class="tr-time"><b id="timeCur" dir="ltr">0:00.0</b> <span class="tr-dim">/</span> <span id="timeDur" dir="ltr">0:10.0</span></span>
+      <div class="tr-spacer"></div>
+      <span id="tipText" class="tip"></span>
+    </div>
+  </section>
+
+  <!-- دروس الموشن جرافيك -->
+  <div id="lessonsDrawer">
+    <div class="ld-head">
+      <b>📚 دروس الموشن جرافيك</b>
+      <button id="btnCloseLessons" title="إغلاق">✕</button>
+    </div>
+    <div id="lessonList"></div>
+    <div id="lessonContent"></div>
+  </div>
+
+</main>
+
+<!-- ═══════════ الخط الزمني ═══════════ -->
+<footer id="timelineBar">
+  <div id="timeline">
+    <div class="tl-head">
+      <span class="tl-title">الخط الزمني</span>
+      <button id="btnAddAllKeys" class="tl-btn" title="إضافة مفتاح لكل خصائص الطبقة عند مؤشر التشغيل">◆＋ مفتاح الكل</button>
+      <button id="btnTlSnap" class="tl-btn toggle on" title="محاذاة المفاتيح للإطار">🧲</button>
+      <div class="tl-spacer"></div>
+      <span id="tlTime" class="tl-time" dir="ltr">0:00.0 · f0</span>
+      <button id="btnTlZoomOut" class="tl-btn" title="تصغير الخط الزمني">−</button>
+      <button id="btnTlZoomIn" class="tl-btn" title="تكبير الخط الزمني">＋</button>
+    </div>
+    <div id="tlScroll">
+      <div id="tlInner"></div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<input type="file" id="imageFile" accept="image/*" hidden>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
