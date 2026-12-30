@@ -1,0 +1,10 @@
+{
+  "name": "the-best-effect",
+  "version": "1.0.0",
+  "description": "The best Effect — محرر موشن جرافيك تعليمي احترافي داخل المتصفح",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs"
+  },
+  "license": "MIT"
+}
