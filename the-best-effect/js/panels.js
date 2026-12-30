@@ -6,7 +6,8 @@ import {
   deleteLayer, duplicateLayer, moveLayer, createTextLayer, createShapeLayer,
   createSolidLayer, kfAt,
 } from './state.js';
-import { PROPS, PROP_NAMES, sample, renderStage, getShape } from './renderer.js';
+import { PROPS, PROP_NAMES, sample, renderStage } from './renderer.js';
+import { getShape } from './shapes.js';
 import { SHAPES, shapeDefaults } from './shapes.js';
 import { PRESETS, FX_CATS } from './presets.js';
 import { toggleKey } from './timeline.js';
